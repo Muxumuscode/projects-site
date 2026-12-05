@@ -83,17 +83,18 @@
         "Crop, straighten and recipes",
         "Animated developing tray",
         "Windows and Linux"
-      ]
+      ],
+      "fit": "contain"
     },
     "fuetazo-beta": {
-      "blurb": "Fuetazo: La Brújula del Fucú. A top-down action game about Leo, a motoconcho driver in a parody Dominican Republic, freeing his neighbours from their fears with a machete. Playable beta in your browser.",
+      "blurb": "Fuetazo: La Brújula del Fucú. A top-down action game about Leo, a motoconcho driver in a parody Dominican Republic, freeing his neighbours from their fears with a machete. The public beta is playable in your browser; the game has since moved to 3D.",
       "status": "active",
       "playUrl": "https://muxumuscode.github.io/fuetazo-beta/",
       "image": "img/card-fuetazo.jpg",
       "highlights": [
-        "Top-down parry action",
-        "Playable beta, about 10-15 minutes",
-        "Runs in your browser",
+        "Parry-centric action, dodge the red, stand firm against the yellow",
+        "Now in 3D (beta shown is the earlier top-down version)",
+        "Playable beta in your browser",
         "Parody Dominican Republic setting"
       ]
     },
