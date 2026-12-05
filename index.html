@@ -3,39 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
 <title>What Max is building</title>
 <meta name="description" content="A live look at the projects Max is working on, straight from GitHub.">
+<meta property="og:title" content="What Max is building">
+<meta property="og:description" content="Pocket gadgets, film firmware, photo tools and a Bitcoin risk engine.">
+<meta property="og:image" content="img/mm-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0e1116;--card:#161b22;--line:#262d36;--text:#e6edf3;--mute:#8b949e;--accent:#f7931a}
-  @media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--line:#dfe3e8;--text:#1b1f24;--mute:#5b6570}}
+  :root{--bg:#0d1117;--bg2:#0f1420;--card:#161b22;--text:#eef2ff;--text2:#a9b4c0;--mute:#828d9a;
+    --blue:#58a6ff;--cool:#2f81f7;--line:#30363d;--green:#2ea043;--hot:#d29922;--red:#f85149;--purple:#a371f7;
+    --cyber:'Orbitron',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-  main{max-width:880px;margin:0 auto;padding:56px 20px 80px}
-  h1{font-size:2rem;margin:0 0 8px;letter-spacing:-.02em}
-  .intro{color:var(--mute);max-width:620px;margin:0 0 28px}
-  .links a{color:var(--accent);text-decoration:none;margin-right:16px}
-  h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:40px 0 12px}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .card h3{margin:0;font-size:1.05rem}
-  .card p{margin:0;color:var(--mute);font-size:.93rem;flex:1}
-  .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;color:var(--mute)}
-  .pill{border:1px solid var(--line);border-radius:99px;padding:1px 9px}
-  .pill.live{color:var(--accent);border-color:var(--accent)}
-  .note{color:var(--mute);font-size:.85rem;margin-top:40px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#14233f 0%,var(--bg) 60%) fixed;color:var(--text);
+    font:14px/1.65 var(--mono);overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+  a{color:inherit;text-decoration:none}
+  main{max-width:1120px;margin:0 auto;padding:40px 20px 90px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #1d2a44}
+  .brand{font-family:var(--cyber);font-weight:700;letter-spacing:.08em;font-size:1.15rem;color:var(--blue);text-shadow:0 0 14px rgba(88,166,255,.6)}
+  .brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--mute);text-shadow:none;margin-top:2px}
+  .nav a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border:1px solid #2a4a7a;border-radius:6px;padding:7px 14px;margin-left:8px;transition:.2s}
+  .nav a:hover{background:rgba(88,166,255,.12);box-shadow:0 0 16px rgba(88,166,255,.35)}
+
+  h1{font-family:var(--cyber);font-weight:900;font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:44px 0 12px;letter-spacing:.02em}
+  h1 span{color:var(--blue);text-shadow:0 0 22px rgba(88,166,255,.55)}
+  .intro{color:var(--text2);max-width:640px;margin:0}
+  .sec{font-family:var(--cyber);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:64px 0 16px;display:flex;align-items:center;gap:14px}
+  .sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#2a4a7a,transparent)}
+  .sec[hidden]{display:none}
+
+  .feat{position:relative;border:1px solid #2a4a7a;border-radius:16px;padding:34px;margin-top:48px;
+    background:linear-gradient(180deg,rgba(20,35,63,.55),rgba(13,17,23,.85));
+    box-shadow:0 0 0 1px rgba(88,166,255,.08),0 0 60px rgba(47,129,247,.18),inset 0 0 60px rgba(47,129,247,.06)}
+  .tag{display:inline-block;font-size:.62rem;letter-spacing:.2em;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:2px 8px;margin-bottom:12px}
+  .feat h2{font-family:var(--cyber);font-weight:900;font-size:clamp(1.5rem,4vw,2.4rem);margin:0 0 10px;letter-spacing:.06em;color:var(--blue);text-shadow:0 0 20px rgba(88,166,255,.6)}
+  .feat .lead{color:var(--text2);max-width:700px;margin:0 0 22px}
+  .cta{display:inline-block;font-family:var(--cyber);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#2f81f7,#1c5fd0);border-radius:8px;padding:13px 24px;box-shadow:0 0 28px rgba(47,129,247,.55);transition:.2s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 0 42px rgba(88,166,255,.8)}
+  .cta.ghost{background:transparent;border:1px solid #2a4a7a;color:var(--blue);box-shadow:none;margin-left:10px}
+  .shot{border:1px solid #2a4a7a;border-radius:10px;overflow:hidden;background:#0a0e14;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(47,129,247,.2)}
+  .shot .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0b1220;border-bottom:1px solid #1d2a44;font-size:.65rem;color:var(--mute)}
+  .shot .bar i{width:9px;height:9px;border-radius:50%;background:#1d2a44;display:inline-block}
+  .shot .bar b{margin-left:8px;font-weight:400;letter-spacing:.06em}
+  .shot img{display:block;width:100%;height:auto}
+  .stage{display:grid;grid-template-columns:1fr 210px;gap:22px;align-items:end;margin-top:8px}
+  .phone{border:2px solid #2a4a7a;border-radius:28px;padding:8px;background:#05080d;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(47,129,247,.25);transform:rotate(2deg)}
+  .phone img{display:block;width:100%;border-radius:20px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+  .stat{border:1px solid #1d2a44;border-radius:10px;padding:14px;background:rgba(10,14,20,.6)}
+  .stat b{display:block;font-family:var(--cyber);font-size:1.5rem;color:var(--blue);text-shadow:0 0 14px rgba(88,166,255,.5)}
+  .stat span{font-size:.7rem;color:var(--mute);letter-spacing:.06em}
+  .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px}
+  .cap{padding:10px 4px 0;font-size:.78rem;color:var(--text2)}
+  .cap b{display:block;font-family:var(--cyber);font-size:.72rem;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:2px}
+  .legal{margin-top:20px;font-size:.68rem;color:var(--mute)}
+
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+  .card{position:relative;background:linear-gradient(180deg,rgba(22,27,34,.9),rgba(13,17,23,.9));border:1px solid #1d2a44;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+  .card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--blue);box-shadow:0 0 10px var(--blue);opacity:0;transition:.2s}
+  .card:hover{border-color:#2a4a7a;transform:translateY(-3px);box-shadow:0 10px 34px rgba(47,129,247,.2)}
+  .card:hover::before{opacity:1}
+  .card h3{margin:0;font-family:var(--cyber);font-size:.95rem;letter-spacing:.08em;color:var(--text)}
+  .card p{margin:0;color:var(--text2);font-size:.82rem;flex:1}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.68rem;color:var(--mute);align-items:center}
+  .pill{border:1px solid #1d2a44;border-radius:4px;padding:1px 8px;letter-spacing:.05em}
+  .pill.live{color:var(--blue);border-color:#2a4a7a;background:rgba(88,166,255,.08)}
+  .pill.play{color:#fff;background:var(--cool);border-color:var(--cool);cursor:pointer;box-shadow:0 0 14px rgba(47,129,247,.5)}
+  .note{color:var(--mute);font-size:.75rem;margin-top:40px}
+  footer{margin-top:70px;padding-top:20px;border-top:1px solid #1d2a44;font-size:.7rem;color:var(--mute);letter-spacing:.1em;text-align:center}
+
+  @media(max-width:760px){.stage{grid-template-columns:1fr}.phone{max-width:230px;margin:6px auto 0;transform:none}.feat{padding:20px}.cta.ghost{margin:10px 0 0}}
 </style>
 </head>
 <body>
 <main>
-  <h1>What I'm building</h1>
+  <div class="top">
+    <div class="brand">MAX // BUILDS<small>WHAT I'M WORKING ON, LIVE FROM GITHUB</small></div>
+    <div class="nav" id="links"></div>
+  </div>
+
+  <h1>Things I <span>build.</span></h1>
   <p class="intro" id="intro"></p>
-  <div class="links" id="links"></div>
-  <h2 id="h-recent" hidden>Recently active</h2>
+
+  <section class="feat" id="maxmetrics">
+    <span class="tag">FLAGSHIP · LIVE</span>
+    <h2>MAX METRICS RISK ENGINE</h2>
+    <p class="lead">One number, 0 to 100, for how risky Bitcoin looks right now. It deliberately runs against the crowd: blockchain data, crowd mood, derivatives and the wider economy blended into a single cycle-risk score. It describes the kind of market you're in. It is not trading advice.</p>
+    <a class="cta" href="https://maxmetrics.org" target="_blank" rel="noopener">Open the dashboard ▸</a>
+    <a class="cta ghost" href="https://maxmetrics.org/es/" target="_blank" rel="noopener">ES</a>
+    <a class="cta ghost" href="https://maxmetrics.org/fr/" target="_blank" rel="noopener">FR</a>
+
+    <div class="stats">
+      <div class="stat"><b>0–100</b><span>contrarian risk score</span></div>
+      <div class="stat"><b>3</b><span>languages: EN · ES · FR</span></div>
+      <div class="stat"><b>LIVE</b><span>on-chain, sentiment &amp; macro data</span></div>
+      <div class="stat"><b>FREE</b><span>no subscription, no signup</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>maxmetrics.org</b></div><img src="img/mm-hero.jpg" alt="Max Metrics Risk Engine dashboard" loading="lazy"></div>
+      <div class="phone"><img src="img/mm-phone.jpg" alt="Max Metrics on a phone" loading="lazy"></div>
+    </div>
+
+    <div class="trio">
+      <div><div class="shot"><img src="img/mm-gauge.jpg" alt="Risk gauge and score bands" loading="lazy"></div>
+        <div class="cap"><b>The gauge</b>Today's score, what's driving it, and seven plain-English bands from Peak Fear to Peak Optimism.</div></div>
+      <div><div class="shot"><img src="img/mm-chart.jpg" alt="Historical risk score chart" loading="lazy"></div>
+        <div class="cap"><b>The history</b>Risk score against Bitcoin's price, with buy and sell zones and warning flags.</div></div>
+    </div>
+    <div style="margin-top:18px"><div class="shot"><img src="img/mm-track.jpg" alt="Track record section" loading="lazy"></div>
+      <div class="cap"><b>The track record</b>Has the score actually worked? Measured against real prices, with a fake-signal sanity check built in.</div></div>
+    <p class="legal">A market-condition indicator, not a trading signal. Past behaviour guarantees nothing.</p>
+  </section>
+
+  <div class="sec" id="h-recent" hidden>Recently active</div>
   <div class="grid" id="recent"></div>
-  <h2 id="h-all" hidden>All projects</h2>
+  <div class="sec" id="h-all" hidden>All projects</div>
   <div class="grid" id="all"></div>
   <p class="note" id="note"></p>
+  <footer>© MAX · BUILT IN THE DOMINICAN REPUBLIC · DATA FROM GITHUB</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -44,17 +135,17 @@ const ago = d => { const days = Math.floor((Date.now()-new Date(d))/864e5);
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function card(r, recent){
-  const live = recent ? '<span class="pill live">active</span>' : '';
+  const live = recent ? '<span class="pill live">ACTIVE</span>' : '';
+  const play = r.playUrl ? `<span class="pill play" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ PLAY</span>` : '';
   return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener">
     <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>
-    <div class="meta">${r.playUrl?`<span class="pill live" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ play</span>`:''}${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
+    <div class="meta">${play}${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
 }
 
 (async () => {
   const cfg = await (await fetch('projects.json')).json();
   $('intro').textContent = cfg.intro;
-  $('links').innerHTML = `<a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a>` +
-    (cfg.dashboardUrl?`<a href="${esc(cfg.dashboardUrl)}">Maxmetrics dashboard</a>`:'');
+  $('links').innerHTML = `<a href="#maxmetrics">Max Metrics</a><a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a>`;
 
   let repos = [];
   try {
@@ -69,7 +160,7 @@ function card(r, recent){
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
     return { name:o.title||n, url:o.url||g.html_url||`https://github.com/${cfg.user}/${n}`,
-      blurb:o.blurb||g.description||'', playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count, pinned:o.pinned };
+      blurb:o.blurb||g.description||'', playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count };
   }).filter(r=>r && r.blurb);
 
   const byRecent = [...items].sort((a,b)=>new Date(b.pushed||0)-new Date(a.pushed||0));

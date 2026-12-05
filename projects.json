@@ -1,6 +1,6 @@
 {
   "user": "Muxumuscode",
-  "intro": "I build small, useful things: pocket gadgets, film-camera firmware, photo tools, and a Bitcoin risk dashboard. This page tracks what I'm working on, straight from GitHub.",
+  "intro": "Pocket gadgets, film-camera firmware, photo tools, games and a Bitcoin risk engine. This page tracks what I'm working on, straight from GitHub.",
   "dashboardUrl": "https://maxmetrics.org",
   "projects": {
     "minimux": {
@@ -42,6 +42,9 @@
       "blurb": "My personal AI workbench in the browser. Its main tool, Verifact, drafts a researched answer, then has models from other companies fact-check every claim against live sources. Also has chat, task templates and local data analysis. Runs entirely in your browser.",
       "status": "active",
       "pinned": true
+    },
+    "projects-site": {
+      "hidden": true
     }
   }
 }
