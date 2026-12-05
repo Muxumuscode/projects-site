@@ -68,7 +68,7 @@ function card(r, recent){
   const items = names.map(n => {
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
-    return { name:n, url:g.html_url||`https://github.com/${cfg.user}/${n}`,
+    return { name:o.title||n, url:o.url||g.html_url||`https://github.com/${cfg.user}/${n}`,
       blurb:o.blurb||g.description||'', playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count, pinned:o.pinned };
   }).filter(r=>r && r.blurb);
 

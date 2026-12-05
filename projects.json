@@ -35,6 +35,13 @@
       "status": "active",
       "pinned": true,
       "playUrl": "https://muxumuscode.github.io/fuetazo-beta/"
+    },
+    "toolbox": {
+      "title": "Muxllm",
+      "url": "https://muxllm.maxmetrics.org",
+      "blurb": "My personal AI workbench in the browser. Its main tool, Verifact, drafts a researched answer, then has models from other companies fact-check every claim against live sources. Also has chat, task templates and local data analysis. Runs entirely in your browser.",
+      "status": "active",
+      "pinned": true
     }
   }
 }
