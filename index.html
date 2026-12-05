@@ -88,6 +88,14 @@
   body:not(.fx) *{text-shadow:none!important}
   body:not(.fx) .feat,body:not(.fx) .shot,body:not(.fx) .phone,body:not(.fx) .cta,body:not(.fx) .pill.play,body:not(.fx) .card:hover{box-shadow:none!important}
   body:not(.fx) .card::before{box-shadow:none}
+  .list{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+  .card.row{flex-direction:row;gap:0;padding:0;align-items:stretch;overflow:hidden}
+  .card.row .img{margin:0;flex:0 0 42%;aspect-ratio:auto;min-height:230px;border-radius:0;border-bottom:0;border-right:1px solid #1d2a44}
+  .card.row .body{flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+  .card.row h3{font-size:1.15rem}
+  .card.row p{font-size:.88rem;flex:0}
+  .card.row .hl{font-size:.8rem;flex:1}
+  @media(max-width:760px){.card.row{flex-direction:column}.card.row .img{flex:none;aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid #1d2a44}}
   .note{color:var(--mute);font-size:.75rem;margin-top:40px}
   footer{margin-top:70px;padding-top:20px;border-top:1px solid #1d2a44;font-size:.7rem;color:var(--mute);letter-spacing:.1em;text-align:center}
 
@@ -104,33 +112,7 @@
   <h1>Things I <span>build.</span></h1>
   <p class="intro" id="intro"></p>
 
-  <section class="feat" id="maxmetrics">
-    <span class="tag">FLAGSHIP · LIVE</span>
-    <h2>MAX METRICS RISK ENGINE</h2>
-    <p class="lead">One number, 0 to 100, for how risky Bitcoin looks right now. It deliberately runs against the crowd: blockchain data, crowd mood, derivatives and the wider economy blended into a single cycle-risk score. It describes the kind of market you're in. It is not trading advice.</p>
-    <a class="cta" href="https://maxmetrics.org" target="_blank" rel="noopener">Open the dashboard ▸</a>
-    <a class="cta ghost" href="https://maxmetrics.org/es/" target="_blank" rel="noopener">ES</a>
-    <a class="cta ghost" href="https://maxmetrics.org/fr/" target="_blank" rel="noopener">FR</a>
-
-    <div class="stats">
-      <div class="stat"><b>0–100</b><span>contrarian risk score</span></div>
-      <div class="stat"><b>3</b><span>languages: EN · ES · FR</span></div>
-      <div class="stat"><b>LIVE</b><span>on-chain, sentiment &amp; macro data</span></div>
-      <div class="stat"><b>FREE</b><span>no subscription, no signup</span></div>
-    </div>
-
-    <div class="stage">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><b>maxmetrics.org</b></div><img src="img/mm-hero.jpg" alt="Max Metrics Risk Engine dashboard" loading="lazy"></div>
-      <div class="phone"><img src="img/mm-phone.jpg" alt="Max Metrics on a phone" loading="lazy"></div>
-    </div>
-
-    <p class="legal">A market-condition indicator, not a trading signal. Past behaviour guarantees nothing.</p>
-  </section>
-
-  <div class="sec" id="h-recent" hidden>Recently active</div>
-  <div class="grid" id="recent"></div>
-  <div class="sec" id="h-all" hidden>All projects</div>
-  <div class="grid" id="all"></div>
+  <div class="list" id="list"></div>
   <p class="note" id="note"></p>
   <footer>© MAX · BUILT IN THE DOMINICAN REPUBLIC · DATA FROM GITHUB</footer>
 </main>
@@ -140,20 +122,19 @@ const ago = d => { const days = Math.floor((Date.now()-new Date(d))/864e5);
   return days<1?'today':days<2?'yesterday':days<30?days+' days ago':days<365?Math.floor(days/30)+' mo ago':Math.floor(days/365)+' yr ago'; };
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function card(r, recent){
-  const live = recent ? '<span class="pill live">ACTIVE</span>' : '';
-  const play = r.playUrl ? `<span class="pill play" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ PLAY</span>` : '';
-  const img = r.image ? `<div class="img"><img src="${esc(r.image)}" alt="${esc(r.name)} preview" loading="lazy"></div>` : '';
+function card(r){
+  const img = r.image ? `<div class="img"><img src="${esc(r.image)}" alt="${esc(r.name)} preview" loading="lazy"${r.fit?` style="object-fit:${esc(r.fit)}"`:''}></div>` : '';
   const hl = (r.highlights||[]).length ? `<ul class="hl">${r.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>` : '';
-  return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener">${img}
+  const play = r.playUrl ? `<span class="pill play" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ PLAY</span>` : '';
+  return `<a class="card row" href="${esc(r.url)}" target="_blank" rel="noopener">${img}<div class="body">
     <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>${hl}
-    <div class="meta">${play}${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
+    <div class="meta">${play}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></div></a>`;
 }
 
 (async () => {
   const cfg = await (await fetch('projects.json')).json();
   $('intro').textContent = cfg.intro;
-  $('links').innerHTML = `<a href="#maxmetrics">Max Metrics</a><a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a><button class="fxbtn" id="fx" aria-pressed="false">FX: OFF</button>`;
+  $('links').innerHTML = `<a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a><button class="fxbtn" id="fx" aria-pressed="false">FX: OFF</button>`;
   const setFx = on => { document.body.classList.toggle('fx',on); const b=$('fx'); b.setAttribute('aria-pressed',on); b.textContent='FX: '+(on?'ON':'OFF'); try{localStorage.setItem('fx',on?'1':'0')}catch(e){} };
   $('fx').onclick = () => setFx(!document.body.classList.contains('fx'));
   setFx((()=>{try{return localStorage.getItem('fx')==='1'}catch(e){return false}})());
@@ -162,23 +143,19 @@ function card(r, recent){
   try {
     const res = await fetch(`https://api.github.com/users/${cfg.user}/repos?per_page=100&sort=pushed`);
     if(!res.ok) throw 0;
-    repos = (await res.json()).filter(r=>!r.fork || cfg.projects[r.name]);
+    repos = await res.json();
   } catch(e){ $('note').textContent = 'Live GitHub data is unavailable right now; showing the saved list.'; }
 
   const live = Object.fromEntries(repos.map(r=>[r.name,r]));
-  const names = [...new Set([...Object.keys(cfg.projects), ...repos.map(r=>r.name)])];
-  const items = names.map(n => {
+  // configured projects first, in the order written in projects.json; new public repos are appended
+  const extra = repos.filter(r=>!r.fork && !(r.name in cfg.projects)).map(r=>r.name);
+  const items = [...Object.keys(cfg.projects), ...extra].map(n => {
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
     return { name:o.title||n, url:o.url||g.html_url||`https://github.com/${cfg.user}/${n}`,
-      blurb:o.blurb||g.description||'', image:o.image, highlights:o.highlights, playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count };
+      blurb:o.blurb||g.description||'', image:o.image, fit:o.fit, highlights:o.highlights, playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count };
   }).filter(r=>r && r.blurb);
-
-  const byRecent = [...items].sort((a,b)=>new Date(b.pushed||0)-new Date(a.pushed||0));
-  const recent = byRecent.filter(r=>r.pushed && Date.now()-new Date(r.pushed) < 30*864e5).slice(0,3);
-  const rest = byRecent.filter(r=>!recent.includes(r));
-  if(recent.length){ $('h-recent').hidden=false; $('recent').innerHTML = recent.map(r=>card(r,true)).join(''); }
-  if(rest.length){ $('h-all').hidden=false; $('all').innerHTML = rest.map(r=>card(r)).join(''); }
+  $('list').innerHTML = items.map(card).join('');
 })();
 </script>
 </body>

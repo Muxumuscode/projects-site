@@ -3,10 +3,22 @@
   "intro": "Pocket gadgets, film-camera firmware, photo tools, games and a Bitcoin risk engine. This page tracks what I'm working on, straight from GitHub.",
   "dashboardUrl": "https://maxmetrics.org",
   "projects": {
+    "Maxmetrics-Daahboard": {
+      "title": "Max Metrics",
+      "url": "https://maxmetrics.org",
+      "blurb": "One number, 0 to 100, for how risky Bitcoin looks right now. It deliberately runs against the crowd, blending blockchain data, crowd mood, derivatives and the wider economy into one cycle-risk score. It describes the market you're in; it is not trading advice.",
+      "image": "img/mm-hero.jpg",
+      "highlights": [
+        "Contrarian 0-100 Bitcoin cycle-risk score",
+        "Live on-chain, sentiment and macro data",
+        "English, Spanish and French",
+        "Free, no signup"
+      ],
+      "extra": "Live dashboard"
+    },
     "minimux": {
       "blurb": "A pocket voice assistant you build yourself. Talk to a little gadget, and it remembers things, keeps your to-dos and sets reminders. Runs on an M5Stack device, an Android app and Cloudflare.",
       "status": "active",
-      "pinned": true,
       "image": "img/card-minimux.jpg",
       "highlights": [
         "M5Stack TriviaPOD hardware",
@@ -15,16 +27,29 @@
         "Remembers facts, to-dos and reminders"
       ]
     },
+    "toolbox": {
+      "title": "Muxllm",
+      "url": "https://muxllm.maxmetrics.org",
+      "blurb": "My personal AI workbench in the browser. Its main tool, Verifact, drafts a researched answer, then has models from other companies fact-check every claim against live sources. Also has chat, task templates and local data analysis. Runs entirely in your browser.",
+      "status": "active",
+      "image": "img/card-muxllm.jpg",
+      "highlights": [
+        "Verifact: cross-model fact-checking",
+        "Chat, Worker, Data and Projects tools",
+        "Runs fully in your browser",
+        "Routes each request to the cheapest adequate model"
+      ]
+    },
     "CrossMux": {
       "blurb": "My personal firmware build for the LilyGo T5 e-ink reader: a better reading experience on a tiny open e-reader.",
       "status": "active",
-      "pinned": true,
       "image": "img/card-crossmux.jpg",
       "highlights": [
         "LilyGo T5-4.7 S3 Pro Lite e-reader",
         "Built on CrossInk and CrossPoint Reader",
         "Reading stats and custom fonts"
-      ]
+      ],
+      "fit": "contain"
     },
     "freeink-sdk": {
       "blurb": "A fork of the FreeInk SDK with sleep and frontlight fixes for the LilyGo T5 S3. It's the plumbing underneath CrossMux.",
@@ -34,7 +59,8 @@
         "LilyGo T5 S3 sleep fixes",
         "Frontlight fixes ported from Aurora",
         "Powers CrossMux"
-      ]
+      ],
+      "fit": "contain"
     },
     "fauxji-film-tl500": {
       "blurb": "Makes the Samsung TL500 / EX1 camera nicer to shoot with: a usable shutter, auto-ISO in manual mode, unlocked menus, plus optional Fuji-style film looks. You build it from your own official firmware.",
@@ -45,12 +71,12 @@
         "Unlocked menus",
         "Fuji-style film looks",
         "No Samsung files included"
-      ]
+      ],
+      "fit": "contain"
     },
     "sajin-genzo": {
       "blurb": "A film photo lab for any photo. Drop in pictures, pick a film and a lab, and get prints with real film character. Includes a darkroom, crop and straighten, and an animated developing tray. Windows and Linux.",
       "status": "active",
-      "pinned": true,
       "image": "img/card-sajin.jpg",
       "highlights": [
         "Photo Lab + Darkroom",
@@ -59,19 +85,9 @@
         "Windows and Linux"
       ]
     },
-    "game-studio-in-a-box": {
-      "blurb": "A Godot 4 project template for building a game with Claude Code.",
-      "status": "tool",
-      "image": "img/card-gamestudio.jpg",
-      "highlights": [
-        "Godot 4 template",
-        "Made for building with Claude Code"
-      ]
-    },
     "fuetazo-beta": {
       "blurb": "Fuetazo: La Brújula del Fucú. A top-down action game about Leo, a motoconcho driver in a parody Dominican Republic, freeing his neighbours from their fears with a machete. Playable beta in your browser.",
       "status": "active",
-      "pinned": true,
       "playUrl": "https://muxumuscode.github.io/fuetazo-beta/",
       "image": "img/card-fuetazo.jpg",
       "highlights": [
@@ -81,18 +97,13 @@
         "Parody Dominican Republic setting"
       ]
     },
-    "toolbox": {
-      "title": "Muxllm",
-      "url": "https://muxllm.maxmetrics.org",
-      "blurb": "My personal AI workbench in the browser. Its main tool, Verifact, drafts a researched answer, then has models from other companies fact-check every claim against live sources. Also has chat, task templates and local data analysis. Runs entirely in your browser.",
-      "status": "active",
-      "pinned": true,
-      "image": "img/card-muxllm.jpg",
+    "game-studio-in-a-box": {
+      "blurb": "A Godot 4 project template for building a game with Claude Code.",
+      "status": "tool",
+      "image": "img/card-gamestudio.jpg",
       "highlights": [
-        "Verifact: cross-model fact-checking",
-        "Chat, Worker, Data and Projects tools",
-        "Runs fully in your browser",
-        "Routes each request to the cheapest adequate model"
+        "Godot 4 template",
+        "Made for building with Claude Code"
       ]
     },
     "projects-site": {
