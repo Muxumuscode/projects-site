@@ -1,0 +1,37 @@
+{
+  "user": "Muxumuscode",
+  "intro": "I build small, useful things: pocket gadgets, film-camera firmware, photo tools, and a Bitcoin risk dashboard. This page tracks what I'm working on, straight from GitHub.",
+  "dashboardUrl": "https://maxmetrics.org",
+  "projects": {
+    "minimux": {
+      "blurb": "A pocket voice assistant you build yourself. Talk to a little gadget, and it remembers things, keeps your to-dos and sets reminders. Runs on an M5Stack device, an Android app and Cloudflare.",
+      "status": "active",
+      "pinned": true
+    },
+    "CrossMux": {
+      "blurb": "My personal firmware build for the LilyGo T5 e-ink reader: a better reading experience on a tiny open e-reader.",
+      "status": "active",
+      "pinned": true
+    },
+    "freeink-sdk": {
+      "blurb": "A fork of the FreeInk SDK with sleep and frontlight fixes for the LilyGo T5 S3. It's the plumbing underneath CrossMux.",
+      "status": "active"
+    },
+    "fauxji-film-tl500": {
+      "blurb": "Makes the Samsung TL500 / EX1 camera nicer to shoot with: a usable shutter, auto-ISO in manual mode, unlocked menus, plus optional Fuji-style film looks. You build it from your own official firmware.",
+      "status": "active"
+    },
+    "sajin-genzo": {
+      "blurb": "A film photo lab for any photo. Drop in pictures, pick a film and a lab, and get prints with real film character. Includes a darkroom, crop and straighten, and an animated developing tray. Windows and Linux.",
+      "status": "active",
+      "pinned": true
+    },
+    "game-studio-in-a-box": {
+      "blurb": "A Godot 4 project template for building a game with Claude Code.",
+      "status": "tool"
+    },
+    "fuetazo-beta": {
+      "hidden": true
+    }
+  }
+}

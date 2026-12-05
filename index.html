@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Max is building</title>
+<meta name="description" content="A live look at the projects Max is working on, straight from GitHub.">
+<style>
+  :root{--bg:#0e1116;--card:#161b22;--line:#262d36;--text:#e6edf3;--mute:#8b949e;--accent:#f7931a}
+  @media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--line:#dfe3e8;--text:#1b1f24;--mute:#5b6570}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:56px 20px 80px}
+  h1{font-size:2rem;margin:0 0 8px;letter-spacing:-.02em}
+  .intro{color:var(--mute);max-width:620px;margin:0 0 28px}
+  .links a{color:var(--accent);text-decoration:none;margin-right:16px}
+  h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:40px 0 12px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card h3{margin:0;font-size:1.05rem}
+  .card p{margin:0;color:var(--mute);font-size:.93rem;flex:1}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;color:var(--mute)}
+  .pill{border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+  .pill.live{color:var(--accent);border-color:var(--accent)}
+  .note{color:var(--mute);font-size:.85rem;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+  <h1>What I'm building</h1>
+  <p class="intro" id="intro"></p>
+  <div class="links" id="links"></div>
+  <h2 id="h-recent" hidden>Recently active</h2>
+  <div class="grid" id="recent"></div>
+  <h2 id="h-all" hidden>All projects</h2>
+  <div class="grid" id="all"></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ago = d => { const days = Math.floor((Date.now()-new Date(d))/864e5);
+  return days<1?'today':days<2?'yesterday':days<30?days+' days ago':days<365?Math.floor(days/30)+' mo ago':Math.floor(days/365)+' yr ago'; };
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function card(r, recent){
+  const live = recent ? '<span class="pill live">active</span>' : '';
+  return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener">
+    <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>
+    <div class="meta">${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
+}
+
+(async () => {
+  const cfg = await (await fetch('projects.json')).json();
+  $('intro').textContent = cfg.intro;
+  $('links').innerHTML = `<a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a>` +
+    (cfg.dashboardUrl?`<a href="${esc(cfg.dashboardUrl)}">Maxmetrics dashboard</a>`:'');
+
+  let repos = [];
+  try {
+    const res = await fetch(`https://api.github.com/users/${cfg.user}/repos?per_page=100&sort=pushed`);
+    if(!res.ok) throw 0;
+    repos = (await res.json()).filter(r=>!r.fork || cfg.projects[r.name]);
+  } catch(e){ $('note').textContent = 'Live GitHub data is unavailable right now; showing the saved list.'; }
+
+  const live = Object.fromEntries(repos.map(r=>[r.name,r]));
+  const names = [...new Set([...Object.keys(cfg.projects), ...repos.map(r=>r.name)])];
+  const items = names.map(n => {
+    const o = cfg.projects[n] || {}, g = live[n] || {};
+    if(o.hidden) return null;
+    return { name:n, url:g.html_url||`https://github.com/${cfg.user}/${n}`,
+      blurb:o.blurb||g.description||'', language:g.language, pushed:g.pushed_at, stars:g.stargazers_count, pinned:o.pinned };
+  }).filter(r=>r && r.blurb);
+
+  const byRecent = [...items].sort((a,b)=>new Date(b.pushed||0)-new Date(a.pushed||0));
+  const recent = byRecent.filter(r=>r.pushed && Date.now()-new Date(r.pushed) < 30*864e5).slice(0,3);
+  const rest = byRecent.filter(r=>!recent.includes(r));
+  if(recent.length){ $('h-recent').hidden=false; $('recent').innerHTML = recent.map(r=>card(r,true)).join(''); }
+  if(rest.length){ $('h-all').hidden=false; $('all').innerHTML = rest.map(r=>card(r)).join(''); }
+})();
+</script>
+</body>
+</html>
