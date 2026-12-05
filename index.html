@@ -74,6 +74,20 @@
   .pill{border:1px solid #1d2a44;border-radius:4px;padding:1px 8px;letter-spacing:.05em}
   .pill.live{color:var(--blue);border-color:#2a4a7a;background:rgba(88,166,255,.08)}
   .pill.play{color:#fff;background:var(--cool);border-color:var(--cool);cursor:pointer;box-shadow:0 0 14px rgba(47,129,247,.5)}
+  .card .img{margin:-20px -20px 4px;aspect-ratio:16/9;overflow:hidden;border-radius:12px 12px 0 0;background:#0a0e14;border-bottom:1px solid #1d2a44}
+  .card .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .card:hover .img img{transform:scale(1.04)}
+  .hl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:.74rem;color:var(--text2)}
+  .hl li::before{content:"▸ ";color:var(--blue)}
+  button.fxbtn{font:inherit;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:transparent;border:1px solid #2a4a7a;border-radius:6px;padding:7px 14px;margin-left:8px;cursor:pointer;transition:.2s}
+  button.fxbtn:hover{background:rgba(88,166,255,.12)}
+  button.fxbtn[aria-pressed=true]{background:rgba(88,166,255,.18);box-shadow:0 0 16px rgba(88,166,255,.4)}
+  /* effects OFF by default */
+  body:not(.fx){background:var(--bg)}
+  body:not(.fx)::after{display:none}
+  body:not(.fx) *{text-shadow:none!important}
+  body:not(.fx) .feat,body:not(.fx) .shot,body:not(.fx) .phone,body:not(.fx) .cta,body:not(.fx) .pill.play,body:not(.fx) .card:hover{box-shadow:none!important}
+  body:not(.fx) .card::before{box-shadow:none}
   .note{color:var(--mute);font-size:.75rem;margin-top:40px}
   footer{margin-top:70px;padding-top:20px;border-top:1px solid #1d2a44;font-size:.7rem;color:var(--mute);letter-spacing:.1em;text-align:center}
 
@@ -110,14 +124,6 @@
       <div class="phone"><img src="img/mm-phone.jpg" alt="Max Metrics on a phone" loading="lazy"></div>
     </div>
 
-    <div class="trio">
-      <div><div class="shot"><img src="img/mm-gauge.jpg" alt="Risk gauge and score bands" loading="lazy"></div>
-        <div class="cap"><b>The gauge</b>Today's score, what's driving it, and seven plain-English bands from Peak Fear to Peak Optimism.</div></div>
-      <div><div class="shot"><img src="img/mm-chart.jpg" alt="Historical risk score chart" loading="lazy"></div>
-        <div class="cap"><b>The history</b>Risk score against Bitcoin's price, with buy and sell zones and warning flags.</div></div>
-    </div>
-    <div style="margin-top:18px"><div class="shot"><img src="img/mm-track.jpg" alt="Track record section" loading="lazy"></div>
-      <div class="cap"><b>The track record</b>Has the score actually worked? Measured against real prices, with a fake-signal sanity check built in.</div></div>
     <p class="legal">A market-condition indicator, not a trading signal. Past behaviour guarantees nothing.</p>
   </section>
 
@@ -137,15 +143,20 @@ const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>'
 function card(r, recent){
   const live = recent ? '<span class="pill live">ACTIVE</span>' : '';
   const play = r.playUrl ? `<span class="pill play" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ PLAY</span>` : '';
-  return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener">
-    <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>
+  const img = r.image ? `<div class="img"><img src="${esc(r.image)}" alt="${esc(r.name)} preview" loading="lazy"></div>` : '';
+  const hl = (r.highlights||[]).length ? `<ul class="hl">${r.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>` : '';
+  return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener">${img}
+    <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>${hl}
     <div class="meta">${play}${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
 }
 
 (async () => {
   const cfg = await (await fetch('projects.json')).json();
   $('intro').textContent = cfg.intro;
-  $('links').innerHTML = `<a href="#maxmetrics">Max Metrics</a><a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a>`;
+  $('links').innerHTML = `<a href="#maxmetrics">Max Metrics</a><a href="https://github.com/${esc(cfg.user)}" target="_blank" rel="noopener">GitHub</a><button class="fxbtn" id="fx" aria-pressed="false">FX: OFF</button>`;
+  const setFx = on => { document.body.classList.toggle('fx',on); const b=$('fx'); b.setAttribute('aria-pressed',on); b.textContent='FX: '+(on?'ON':'OFF'); try{localStorage.setItem('fx',on?'1':'0')}catch(e){} };
+  $('fx').onclick = () => setFx(!document.body.classList.contains('fx'));
+  setFx((()=>{try{return localStorage.getItem('fx')==='1'}catch(e){return false}})());
 
   let repos = [];
   try {
@@ -160,7 +171,7 @@ function card(r, recent){
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
     return { name:o.title||n, url:o.url||g.html_url||`https://github.com/${cfg.user}/${n}`,
-      blurb:o.blurb||g.description||'', playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count };
+      blurb:o.blurb||g.description||'', image:o.image, highlights:o.highlights, playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count };
   }).filter(r=>r && r.blurb);
 
   const byRecent = [...items].sort((a,b)=>new Date(b.pushed||0)-new Date(a.pushed||0));
