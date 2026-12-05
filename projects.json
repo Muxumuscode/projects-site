@@ -31,7 +31,10 @@
       "status": "tool"
     },
     "fuetazo-beta": {
-      "hidden": true
+      "blurb": "Fuetazo: La Brújula del Fucú. A top-down action game about Leo, a motoconcho driver in a parody Dominican Republic, freeing his neighbours from their fears with a machete. Playable beta in your browser.",
+      "status": "active",
+      "pinned": true,
+      "playUrl": "https://muxumuscode.github.io/fuetazo-beta/"
     }
   }
 }

@@ -47,7 +47,7 @@ function card(r, recent){
   const live = recent ? '<span class="pill live">active</span>' : '';
   return `<a class="card" href="${esc(r.url)}" target="_blank" rel="noopener">
     <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>
-    <div class="meta">${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
+    <div class="meta">${r.playUrl?`<span class="pill live" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ play</span>`:''}${live}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></a>`;
 }
 
 (async () => {
@@ -69,7 +69,7 @@ function card(r, recent){
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
     return { name:n, url:g.html_url||`https://github.com/${cfg.user}/${n}`,
-      blurb:o.blurb||g.description||'', language:g.language, pushed:g.pushed_at, stars:g.stargazers_count, pinned:o.pinned };
+      blurb:o.blurb||g.description||'', playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count, pinned:o.pinned };
   }).filter(r=>r && r.blurb);
 
   const byRecent = [...items].sort((a,b)=>new Date(b.pushed||0)-new Date(a.pushed||0));
