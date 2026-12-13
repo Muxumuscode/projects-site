@@ -17,6 +17,19 @@
       "extra": "Live dashboard",
       "updated": "2026-12-07"
     },
+    "bugout-disk": {
+      "title": "Bugout Disk",
+      "blurb": "Turn a USB drive into an offline emergency kit. One script fills it with tools that boot and rescue any PC, offline libraries (a medical encyclopedia, iFixit repair guides, survival guides and Wikipedia), an encrypted password vault and a printable field guide. Its standout feature is Ask Bugout, an AI that runs entirely off the drive with no internet, looks answers up in the offline library, fact-checks itself and shows its sources.",
+      "status": "active",
+      "image": "img/card-bugout.jpg",
+      "highlights": [
+        "Boot menu: Fedora KDE with saved files, Hiren's, Rescuezilla, SystemRescue, Memtest86+, ShredOS",
+        "Offline AI that picks the most accurate model your PC can run, double-checks itself and cites sources",
+        "Offline WikiMed, iFixit, survival guides and Wikipedia; offline maps on your phone",
+        "Every download checked against its official SHA-256; sizes from a 64 GB stick up to a 256 GB SSD"
+      ],
+      "updated": "2026-12-13"
+    },
     "minimux": {
       "blurb": "A pocket voice assistant you build yourself: a small round gadget (an M5Stack TriviaPOD) with a screen, microphone and speaker that talks to an AI brain on your own Cloudflare account and to your Android phone. Hold the screen, ask, hear the answer. It remembers things, keeps to-dos and reminders, and can reach your Google calendar and Claude. Newest: a notification inbox and deep sleep for better battery life.",
       "status": "active",
