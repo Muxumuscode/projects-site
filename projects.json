@@ -6,25 +6,26 @@
     "Maxmetrics-Daahboard": {
       "title": "Max Metrics",
       "url": "https://maxmetrics.org",
-      "blurb": "One number, 0 to 100, for how risky Bitcoin looks right now. It deliberately runs against the crowd, blending blockchain data, crowd mood, derivatives and the wider economy into one cycle-risk score. It describes the market you're in; it is not trading advice.",
+      "blurb": "One number, 0 to 100, for how risky Bitcoin looks right now. It deliberately runs against the crowd, blending blockchain data, crowd mood, derivatives and the wider economy into one cycle-risk score. It describes the market you're in; it is not trading advice. It has grown a Bitcoin protocol security dashboard and Telegram alerts.",
       "image": "img/mm-hero.jpg",
       "highlights": [
-        "Contrarian 0-100 Bitcoin cycle-risk score",
-        "Live on-chain, sentiment and macro data",
-        "English, Spanish and French",
-        "Free, no signup"
+        "Contrarian 0-100 score from on-chain, sentiment, derivatives and macro data",
+        "New: Bitcoin Protocol Security dashboard with Telegram alerts",
+        "Track record measured against real prices, with a fake-signal sanity check",
+        "English, Spanish and French; free, no signup"
       ],
-      "extra": "Live dashboard"
+      "extra": "Live dashboard",
+      "updated": "2026-12-07"
     },
     "minimux": {
-      "blurb": "A pocket voice assistant you build yourself. Talk to a little gadget, and it remembers things, keeps your to-dos and sets reminders. Runs on an M5Stack device, an Android app and Cloudflare.",
+      "blurb": "A pocket voice assistant you build yourself: a small round gadget (an M5Stack TriviaPOD) with a screen, microphone and speaker that talks to an AI brain on your own Cloudflare account and to your Android phone. Hold the screen, ask, hear the answer. It remembers things, keeps to-dos and reminders, and can reach your Google calendar and Claude. Newest: a notification inbox and deep sleep for better battery life.",
       "status": "active",
       "image": "img/card-minimux.jpg",
       "highlights": [
-        "M5Stack TriviaPOD hardware",
-        "Android companion app",
-        "Cloudflare backend",
-        "Remembers facts, to-dos and reminders"
+        "Notification inbox with color-coded alerts over Bluetooth",
+        "Configurable deep sleep and quiet hours; link rest cut idle drain to about 4.6% per hour",
+        "English and Spanish voice, plus memory, to-dos and reminders",
+        "Open source with a full build guide (so far only tested by me)"
       ]
     },
     "toolbox": {
@@ -38,16 +39,19 @@
         "Chat, Worker, Data and Projects tools",
         "Runs fully in your browser",
         "Routes each request to the cheapest adequate model"
-      ]
+      ],
+      "updated": "2026-09-20"
     },
     "CrossMux": {
-      "blurb": "My personal firmware build for the LilyGo T5 e-ink reader: a better reading experience on a tiny open e-reader.",
+      "blurb": "My personal build of the CrossInk e-reader firmware for the LilyGo T5 e-ink reader, with a reading dashboard, button-only navigation and a sleep screen that shows your book's progress. The latest release, 2.0.0.7, makes time left follow how fast you're reading right now.",
       "status": "active",
       "image": "img/card-crossmux.jpg",
       "highlights": [
-        "LilyGo T5-4.7 S3 Pro Lite e-reader",
-        "Built on CrossInk and CrossPoint Reader",
-        "Reading stats and custom fonts"
+        "Time left adapts to your recent reading pace (new in 2.0.0.7)",
+        "Dashboard with lifetime totals and a dock of shortcuts",
+        "Navigate with the T5's two side keys",
+        "Sleep screen with book progress, time left and chapter",
+        "Prebuilt firmware in Releases"
       ],
       "fit": "contain"
     },
@@ -63,14 +67,15 @@
       "fit": "contain"
     },
     "fauxji-film-tl500": {
-      "blurb": "Makes the Samsung TL500 / EX1 camera nicer to shoot with: a usable shutter, auto-ISO in manual mode, unlocked menus, plus optional Fuji-style film looks. You build it from your own official firmware.",
+      "blurb": "Quality-of-life fixes for the Samsung TL500 / EX1 camera, plus optional Fuji-style looks. It's a build tool that patches your own copy of Samsung's firmware, so nothing of Samsung's is included. Recent builds add a Print mode that gives photos an aged print look with white, black or 35mm film-strip borders, and an experimental film camera mode: pick a film, shoot 36 exposures, wind on, develop later.",
       "status": "active",
       "image": "img/card-fauxji.jpg",
       "highlights": [
-        "Usable shutter, auto-ISO in manual",
-        "Unlocked menus",
-        "Fuji-style film looks",
-        "No Samsung files included"
+        "Usable shutter with auto-ISO, also in manual",
+        "Menus open in P, A, S and M",
+        "Eleven Fuji-style film looks plus a Mystery roll",
+        "Film camera mode: 36-frame rolls, wind-on dial, date stamp",
+        "Print: aged white, black or 35mm strip borders (version TL-F75)"
       ],
       "fit": "contain"
     },
@@ -87,16 +92,17 @@
       "fit": "contain"
     },
     "fuetazo-beta": {
-      "blurb": "Fuetazo: La Brújula del Fucú. A top-down action game about Leo, a motoconcho driver in a parody Dominican Republic, freeing his neighbours from their fears with a machete. The public beta is playable in your browser; the game has since moved to 3D.",
+      "blurb": "Fuetazo: La Brújula del Fucú. A parry-centric action game about Leo, a motoconcho driver in a parody Dominican Republic. A cursed compass turns his neighbours into the monsters of their own fears, and he frees them with his grandfather's machete. The game has moved to 3D; the older top-down beta is still playable in your browser.",
       "status": "active",
       "playUrl": "https://muxumuscode.github.io/fuetazo-beta/",
       "image": "img/card-fuetazo.jpg",
       "highlights": [
-        "Parry-centric action, dodge the red, stand firm against the yellow",
-        "Now in 3D (beta shown is the earlier top-down version)",
-        "Playable beta in your browser",
-        "Parody Dominican Republic setting"
-      ]
+        "Now in 3D: a camera behind Leo with lock-on and camera-relative controls",
+        "Stand firm against yellow attacks, dodge red ones, land the fuetazo on dizzy enemies",
+        "Android builds in progress",
+        "Top-down browser beta still playable"
+      ],
+      "updated": "2026-12-04"
     },
     "game-studio-in-a-box": {
       "blurb": "A Godot 4 project template for building a game with Claude Code.",

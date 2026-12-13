@@ -153,7 +153,7 @@ function card(r){
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
     return { name:o.title||n, url:o.url||g.html_url||`https://github.com/${cfg.user}/${n}`,
-      blurb:o.blurb||g.description||'', image:o.image, fit:o.fit, highlights:o.highlights, playUrl:o.playUrl, language:g.language, pushed:g.pushed_at, stars:g.stargazers_count };
+      blurb:o.blurb||g.description||'', image:o.image, fit:o.fit, highlights:o.highlights, playUrl:o.playUrl, language:g.language, pushed:[g.pushed_at,o.updated].filter(Boolean).sort().pop(), stars:g.stargazers_count };
   }).filter(r=>r && r.blurb);
   $('list').innerHTML = items.map(card).join('');
 })();
