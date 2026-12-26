@@ -93,6 +93,15 @@
   .card.row .img{margin:0;flex:0 0 42%;aspect-ratio:auto;min-height:230px;border-radius:0;border-bottom:0;border-right:1px solid #1d2a44}
   .card.row .body{flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
   .card.row h3{font-size:1.15rem}
+  /* the title link covers the whole card; links inside the card sit above it */
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+  .card h3 a:focus-visible{outline:none}
+  .card:has(h3 a:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+  .card .pill.play,.rel a{position:relative;z-index:2;text-decoration:none}
+  .rel{font-size:.76rem;color:var(--mute)}
+  .rel a{color:var(--blue)}
+  .rel a:hover{text-decoration:underline}
   .card.row p{font-size:.88rem;flex:0}
   .card.row .hl{font-size:.8rem;flex:1}
   @media(max-width:760px){.card.row{flex-direction:column}.card.row .img{flex:none;aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid #1d2a44}}
@@ -125,10 +134,11 @@ const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>'
 function card(r){
   const img = r.image ? `<div class="img"><img src="${esc(r.image)}" alt="${esc(r.name)} preview" loading="lazy"${r.fit?` style="object-fit:${esc(r.fit)}"`:''}></div>` : '';
   const hl = (r.highlights||[]).length ? `<ul class="hl">${r.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>` : '';
-  const play = r.playUrl ? `<span class="pill play" onclick="event.preventDefault();window.open('${esc(r.playUrl)}','_blank')">▶ PLAY</span>` : '';
-  return `<a class="card row" href="${esc(r.url)}" target="_blank" rel="noopener">${img}<div class="body">
-    <h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>${hl}
-    <div class="meta">${play}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></div></a>`;
+  const play = r.playUrl ? `<a class="pill play" href="${esc(r.playUrl)}" target="_blank" rel="noopener">▶ PLAY</a>` : '';
+  const rel = (r.related||[]).length ? `<div class="rel">Works with: ${r.related.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> (${esc(x.note)})`).join(', ')}</div>` : '';
+  return `<div class="card row">${img}<div class="body">
+    <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3><p>${esc(r.blurb)}</p>${hl}${rel}
+    <div class="meta">${play}${r.language?`<span class="pill">${esc(r.language)}</span>`:''}${r.pushed?`<span>updated ${ago(r.pushed)}</span>`:''}${r.stars?`<span>★ ${r.stars}</span>`:''}</div></div></div>`;
 }
 
 (async () => {
@@ -153,7 +163,7 @@ function card(r){
     const o = cfg.projects[n] || {}, g = live[n] || {};
     if(o.hidden) return null;
     return { name:o.title||n, url:o.url||g.html_url||`https://github.com/${cfg.user}/${n}`,
-      blurb:o.blurb||g.description||'', image:o.image, fit:o.fit, highlights:o.highlights, playUrl:o.playUrl, language:g.language, pushed:[g.pushed_at,o.updated].filter(Boolean).sort().pop(), stars:g.stargazers_count };
+      blurb:o.blurb||g.description||'', image:o.image, fit:o.fit, highlights:o.highlights, related:o.related, playUrl:o.playUrl, language:g.language, pushed:[g.pushed_at,o.updated].filter(Boolean).sort().pop(), stars:g.stargazers_count };
   }).filter(r=>r && r.blurb);
   $('list').innerHTML = items.map(card).join('');
 })();
