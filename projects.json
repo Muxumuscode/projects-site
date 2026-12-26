@@ -17,18 +17,25 @@
       "extra": "Live dashboard",
       "updated": "2026-12-07"
     },
-    "bugout-disk": {
-      "title": "Bugout Disk",
-      "blurb": "Turn a USB drive into an offline emergency kit. One script fills it with tools that boot and rescue any PC, offline libraries (a medical encyclopedia, iFixit repair guides, survival guides and Wikipedia), an encrypted password vault and a printable field guide. Its standout feature is Ask Bugout, an AI that runs entirely off the drive with no internet, looks answers up in the offline library, fact-checks itself and shows its sources.",
+    "Bugout-Kit": {
+      "title": "Bugout Kit",
+      "blurb": "Emergency help and the internet's essentials, with no internet: one app for Windows and Android, in English and Spanish. It has 53 step-by-step emergency cards, an AI that runs entirely on your device and shows its sources, offline Wikipedia, medical and repair libraries, maps, an encrypted vault and mesh radio. An optional USB drive carries it all, and boots and rescues PCs. No doctor has reviewed the cards.",
       "status": "active",
       "image": "img/card-bugout.jpg",
+      "fit": "contain",
       "highlights": [
-        "Boot menu: Fedora KDE with saved files, Hiren's, Rescuezilla, SystemRescue, Memtest86+, ShredOS",
-        "Offline AI that picks the most accurate model your PC can run, double-checks itself and cites sources",
-        "Offline WikiMed, iFixit, survival guides and Wikipedia; offline maps on your phone",
-        "Every download checked against its official SHA-256; sizes from a 64 GB stick up to a 256 GB SSD"
+        "53 emergency cards in English and Spanish, with their sources",
+        "Offline AI that answers from the cards, the library and your own documents",
+        "Offline Wikipedia, medicine, iFixit repair guides and maps",
+        "Optional USB drive that boots and rescues PCs"
       ],
-      "updated": "2026-12-13"
+      "related": [
+        {
+          "name": "InkMux",
+          "url": "https://github.com/Muxumuscode/InkMux",
+          "note": "shows the emergency cards on e-paper"
+        }
+      ]
     },
     "minimux": {
       "blurb": "A pocket voice assistant you build yourself: a small round gadget (an M5Stack TriviaPOD) with a screen, microphone and speaker that talks to an AI brain on your own Cloudflare account and to your Android phone. Hold the screen, ask, hear the answer. It remembers things, keeps to-dos and reminders, and can reach your Google calendar and Claude. Newest: a notification inbox and deep sleep for better battery life.",
@@ -55,29 +62,48 @@
       ],
       "updated": "2026-09-20"
     },
-    "CrossMux": {
-      "blurb": "My personal build of the CrossInk e-reader firmware for the LilyGo T5 e-ink reader, with a reading dashboard, button-only navigation and a sleep screen that shows your book's progress. The latest release, 2.0.0.7, makes time left follow how fast you're reading right now.",
+    "InkMux": {
+      "title": "InkMux",
+      "blurb": "E-reader firmware for the LilyGo T5 e-paper reader, built on CrossInk. Newest in the code: MiniMux, a reading companion that answers questions about your book without spoilers and keeps the story so far, using your own OpenRouter key. The latest release has the reader; the companion with your own key comes in the next one. It was called CrossMux until December 2026.",
       "status": "active",
-      "image": "img/card-crossmux.jpg",
+      "image": "img/card-inkmux.jpg",
       "highlights": [
-        "Time left adapts to your recent reading pace (new in 2.0.0.7)",
         "Dashboard with lifetime totals and a dock of shortcuts",
-        "Navigate with the T5's two side keys",
+        "Rate your books, and see time left at your own pace",
         "Sleep screen with book progress, time left and chapter",
-        "Prebuilt firmware in Releases"
+        "Coming next: MiniMux with your own key, and Bugout Kit's emergency cards"
       ],
-      "fit": "contain"
+      "fit": "contain",
+      "related": [
+        {
+          "name": "Bugout Kit",
+          "url": "https://github.com/Muxumuscode/Bugout-Kit",
+          "note": "where the emergency cards come from"
+        },
+        {
+          "name": "freeink-sdk",
+          "url": "https://github.com/Muxumuscode/freeink-sdk",
+          "note": "the hardware layer"
+        }
+      ]
     },
     "freeink-sdk": {
-      "blurb": "A fork of the FreeInk SDK with sleep and frontlight fixes for the LilyGo T5 S3. It's the plumbing underneath CrossMux.",
+      "blurb": "A fork of the FreeInk SDK with sleep and frontlight fixes for the LilyGo T5 S3. It's the plumbing underneath InkMux.",
       "status": "active",
       "image": "img/card-freeink.svg",
       "highlights": [
         "LilyGo T5 S3 sleep fixes",
         "Frontlight fixes ported from Aurora",
-        "Powers CrossMux"
+        "Powers InkMux"
       ],
-      "fit": "contain"
+      "fit": "contain",
+      "related": [
+        {
+          "name": "InkMux",
+          "url": "https://github.com/Muxumuscode/InkMux",
+          "note": "the firmware that uses it"
+        }
+      ]
     },
     "fauxji-film-tl500": {
       "blurb": "Quality-of-life fixes for the Samsung TL500 / EX1 camera, plus optional Fuji-style looks. It's a build tool that patches your own copy of Samsung's firmware, so nothing of Samsung's is included. Recent builds add a Print mode that gives photos an aged print look with white, black or 35mm film-strip borders, and an experimental film camera mode: pick a film, shoot 36 exposures, wind on, develop later.",
@@ -90,7 +116,14 @@
         "Film camera mode: 36-frame rolls, wind-on dial, date stamp",
         "Print: aged white, black or 35mm strip borders (version TL-F75)"
       ],
-      "fit": "contain"
+      "fit": "contain",
+      "related": [
+        {
+          "name": "Sajin Genzō",
+          "url": "https://github.com/Muxumuscode/sajin-genzo",
+          "note": "develops the camera's film rolls"
+        }
+      ]
     },
     "sajin-genzo": {
       "blurb": "A film photo lab for any photo. Drop in pictures, pick a film and a lab, and get prints with real film character. Includes a darkroom, crop and straighten, and an animated developing tray. Windows and Linux.",
@@ -102,7 +135,14 @@
         "Animated developing tray",
         "Windows and Linux"
       ],
-      "fit": "contain"
+      "fit": "contain",
+      "related": [
+        {
+          "name": "FAUXJI for the TL500",
+          "url": "https://github.com/Muxumuscode/fauxji-film-tl500",
+          "note": "the film camera whose rolls it develops"
+        }
+      ]
     },
     "fuetazo-beta": {
       "blurb": "Fuetazo: La Brújula del Fucú. A parry-centric action game about Leo, a motoconcho driver in a parody Dominican Republic. A cursed compass turns his neighbours into the monsters of their own fears, and he frees them with his grandfather's machete. The game has moved to 3D; the older top-down beta is still playable in your browser.",
@@ -115,7 +155,14 @@
         "Android builds in progress",
         "Top-down browser beta still playable"
       ],
-      "updated": "2026-12-04"
+      "updated": "2026-12-04",
+      "related": [
+        {
+          "name": "Game Studio in a Box",
+          "url": "https://github.com/Muxumuscode/game-studio-in-a-box",
+          "note": "the template that began in this game"
+        }
+      ]
     },
     "game-studio-in-a-box": {
       "blurb": "A Godot 4 project template for building a game with Claude Code.",
@@ -124,6 +171,13 @@
       "highlights": [
         "Godot 4 template",
         "Made for building with Claude Code"
+      ],
+      "related": [
+        {
+          "name": "Fuetazo",
+          "url": "https://github.com/Muxumuscode/fuetazo-beta",
+          "note": "the game it began in"
+        }
       ]
     },
     "projects-site": {
