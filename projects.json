@@ -1,6 +1,6 @@
 {
   "user": "Muxumuscode",
-  "intro": "Pocket gadgets, film-camera firmware, photo tools, games and a Bitcoin risk engine. This page tracks what I'm working on, straight from GitHub.",
+  "intro": "Pocket gadgets, film-camera firmware, photo tools, games and a Bitcoin risk engine. Built with AI help and tested like it matters: safety exams for the AI, hundreds of automatic tests, simulated players, and real devices. This page tracks what I'm working on, straight from GitHub.",
   "dashboardUrl": "https://maxmetrics.org",
   "projects": {
     "Maxmetrics-Daahboard": {
@@ -19,13 +19,13 @@
     },
     "Bugout-Kit": {
       "title": "Bugout Kit",
-      "blurb": "Emergency help and the internet's essentials, with no internet: one app for Windows and Android, in English and Spanish. It has 53 step-by-step emergency cards, an AI that runs entirely on your device and shows its sources, offline Wikipedia, medical and repair libraries, maps, an encrypted vault and mesh radio. An optional USB drive carries it all, and boots and rescues PCs. No doctor has reviewed the cards.",
+      "blurb": "Emergency help and the internet's essentials, with no internet: one app for Windows, Android and now Linux, in English and Spanish. It has 53 step-by-step emergency cards, an AI that runs entirely on your device and shows its sources, offline Wikipedia, medical and repair libraries, maps, an encrypted vault and mesh radio. An optional USB drive carries it all, and boots and rescues PCs. No doctor has reviewed the cards.",
       "status": "active",
       "image": "img/card-bugout.jpg",
       "fit": "contain",
       "highlights": [
-        "53 emergency cards in English and Spanish, with their sources",
-        "Offline AI that answers from the cards, the library and your own documents",
+        "53 emergency cards in English and Spanish, compared with official pages",
+        "Offline AI that takes a 50-question safety exam, with 1,000+ more test questions behind the cards",
         "Offline Wikipedia, medicine, iFixit repair guides and maps",
         "Optional USB drive that boots and rescues PCs"
       ],
@@ -38,13 +38,13 @@
       ]
     },
     "minimux": {
-      "blurb": "A pocket voice assistant you build yourself: a small round gadget (an M5Stack TriviaPOD) with a screen, microphone and speaker that talks to an AI brain on your own Cloudflare account and to your Android phone. Hold the screen, ask, hear the answer. It remembers things, keeps to-dos and reminders, and can reach your Google calendar and Claude. Newest: a notification inbox and deep sleep for better battery life.",
+      "blurb": "A pocket voice assistant you build yourself: a small round gadget (an M5Stack TriviaPOD) with a screen, microphone and speaker that talks to an AI brain on your own Cloudflare account and to your Android phone. Hold the screen, ask, hear the answer. It remembers things, keeps to-dos and reminders, and can reach your Google calendar and Claude. Newest in the version I use every day, not public yet: a watch app and face, 'tell me when' alerts, and undo for its memory.",
       "status": "active",
       "image": "img/card-minimux.jpg",
       "highlights": [
         "Notification inbox with color-coded alerts over Bluetooth",
         "Configurable deep sleep and quiet hours; link rest cut idle drain to about 4.6% per hour",
-        "English and Spanish voice, plus memory, to-dos and reminders",
+        "English and Spanish voice, plus memory, to-dos and reminders; over 300 automatic tests on my working copy",
         "Open source with a full build guide (so far only tested by me)"
       ]
     },
@@ -133,6 +133,7 @@
         "Photo Lab + Darkroom",
         "Crop, straighten and recipes",
         "Animated developing tray",
+        "49 automatic tests before every build",
         "Windows and Linux"
       ],
       "fit": "contain",
@@ -153,7 +154,8 @@
         "Now in 3D: a camera behind Leo with lock-on and camera-relative controls",
         "Stand firm against yellow attacks, dodge red ones, land the fuetazo on dizzy enemies",
         "Android builds in progress",
-        "Top-down browser beta still playable"
+        "Top-down browser beta still playable",
+        "Difficulty measured with simulated players, then by hand"
       ],
       "updated": "2026-12-04",
       "related": [
